@@ -1,9 +1,12 @@
 {
   "manifest_version": 3,
   "name": "Roblox Friend Manager",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "description": "Search, select and remove Roblox friends.",
-  "permissions": [],
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
   "host_permissions": [
     "https://friends.roblox.com/*",
     "https://users.roblox.com/*",
@@ -11,5 +14,8 @@
   ],
   "action": {
     "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "popup.js"
   }
 }

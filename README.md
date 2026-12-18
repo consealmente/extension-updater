@@ -27,4 +27,10 @@ Edit files under `extension/`, increment the `version` in `extension/manifest.js
 
 ## Current state
 
-Version 1.0.2. The friend list and username loading have been confirmed in screenshots; actual bulk-unfriend requests are not yet independently verified.
+Version 1.1.0 adds a persistent background removal queue. The existing updater remains compatible: the worker and popup use the same popup.js file, with separate execution paths. No additional files need copying.
+
+## Background queue
+
+Close the popup or switch tabs while a confirmed queue runs. Reopen it to see progress; Pause / Stop preserves the remaining items, Resume continues, and Discard queue cancels pending items. Pause takes effect after the current request finishes. Rate limits use saved cooldowns, and alarms wake the worker after suspension. If an outgoing request was interrupted and its result is unknown, the queue pauses for manual confirmation before retrying. Account changes also pause the queue. Chrome must be running for work to proceed. The queue is kept locally, and pending work can resume when Chrome starts.
+
+Test with `node tests/background.test.cjs` and `node tests/popup.test.cjs`. Tests use simulated Roblox responses and Chrome lifecycle events; no live friendships are changed.

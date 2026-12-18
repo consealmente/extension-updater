@@ -13,6 +13,8 @@ jobs:
           node-version: '22'
       - name: Validate JavaScript
         run: node --check extension/popup.js
+      - name: Test background queue
+        run: node tests/background.test.cjs && node tests/popup.test.cjs
       - name: Validate Chrome extension manifest
         run: |
           node - <<'NODE'
